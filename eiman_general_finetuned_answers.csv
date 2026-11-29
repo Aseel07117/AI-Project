@@ -1,0 +1,594 @@
+question,reference,general_finetuned
+How can I send a signal from a python program?,"os.kill(os.getpid(), signal.SIGUSR1)",sys.exit(0)
+Decode Hex String in Python 3,bytes.fromhex('4a4b4c').decode('utf-8'),""""""""""""".join(c.decode('hex') for c in s)"
+check if all elements in a list are identical,all(x == myList[0] for x in myList),"all(x == y for x, y in zip(a, a[1:]))"
+Format string dynamically,"print('%*s : %*s' % (20, 'Python', 20, 'Very Good'))","""""""{0:.2f} {1:.2f}"""""".format(10, 20)"
+How to convert a string from CP-1251 to UTF-8?,d.decode('cp1251').encode('utf8'),print(str.encode('cp1251').decode('utf-8'))
+How I can get rid of None values in dictionary?,"res = {k: v for k, v in list(kwargs.items()) if v is not None}","dict((k, v) for k, v in {'key1': 4, 'key2': 5, 'key3': None}.items())"
+How I can get rid of None values in dictionary?,"res = dict((k, v) for k, v in kwargs.items() if v is not None)","dict((k, v) for k, v in {'key1': 4, 'key2': 5, 'key3': None}.items())"
+Python: how to get the final output of multiple system commands?,"subprocess.check_output('ps -ef | grep something | wc -l', shell=True)",print(' '.join(cmd))
+splitting and concatenating a string,""""""""""""".join(['a', 'b', 'c'])","""""""Hello {name}, how are you?"""""".format(name='Bob')"
+Finding the intersection between two series in Pandas,pd.Series(list(set(s1).intersection(set(s2)))),"pd.merge(df1, df2, on='id', how='intersect')"
+Sending http headers with python,client.send('HTTP/1.0 200 OK\r\n'),"r = requests.get('http://www.google.com', headers={'User-Agent': 'myapp/0.1'})"
+Python -Remove Time from Datetime String,"then = datetime.datetime.strptime(when, '%Y-%m-%d').date()","datetime.datetime.strptime('2013-05-14 19:20:34', '%Y-%m-% %H:%M:%S').strftime('%d%m%y')"
+How do I split a multi-line string into multiple lines?,inputString.split('\n'),""""""" """""".join(s.split('\n'))"
+How do I split a multi-line string into multiple lines?,' a \n b \r\n c '.split('\n'),""""""" """""".join(s.split('\n'))"
+How to join mixed list (array) (with integers in it) in Python?,""""""":"""""".join(str(x) for x in b)",[(''.join(str(x)) for x in sublist) for sublist in arr]
+Fastest way to get the first object from a queryset in django?,Entry.objects.filter()[:1].get(),first = queryset.order_by('id').first()
+How to calculate the sum of all columns of a 2D numpy array (efficiently),a.sum(axis=1),np.sum(a * np.ones_like(a))
+"Python, how to enable all warnings?",warnings.simplefilter('always'),logging.getLogger().setLevel(logging.DEBUG)
+Python printing without commas,"print(' '.join(map(str, l)))",print('%.2f' % 100)
+OSError: [WinError 193] %1 is not a valid Win32 application,"subprocess.call(['python.exe', 'hello.py', 'htmlfilename.htm'])",raise OSError('This is a Windows application')
+How can I parse a time string containing milliseconds in it with python?,"time.strptime('30/03/09 16:31:32.123', '%d/%m/%y %H:%M:%S.%f')","time.strptime('12:03:06.457890', '%H:%M:%S.%f')"
+How can I convert a string with dot and comma into a float number in Python,"my_float = float(my_string.replace(',', ''))","struct.unpack('f', s)[0]"
+How can I convert a string with dot and comma into a float number in Python,"float('123,456.908'.replace(',', ''))","struct.unpack('f', s)[0]"
+"In Python script, how do I set PYTHONPATH?",sys.path.append('/path/to/whatever'),os.environ['PYTHONPATH'] = '/path/to/your/python/lib'
+Determining the unmatched portion of a string using a regex in Python,"re.split('(\\W+)', 'Words, words, words.')","re.sub('(?<=[a-z])\\W+', '', 'my name is [a-z]')"
+How to read data from Excel and write it to text file line by line?,"file = open('Output.txt', 'a')","xl = openpyxl.load_workbook('test.xlsx')
+sheet = xl.active
+for row in sheet.iter_rows():
+    for cell in row:
+        pass"
+download a file over HTTP,"urllib.request.urlretrieve('http://www.example.com/songs/mp3.mp3', 'mp3.mp3')","urllib.request.urlretrieve('http://example.com/file.gz', 'file.gz')"
+download a file over HTTP,"u = urllib.request.urlopen(url)
+f = open(file_name, 'wb')
+meta = u.info()
+file_size = int(meta.getheaders('Content-Length')[0])
+print(('Downloading: %s Bytes: %s' % (file_name, file_size)))
+file_size_dl = 0
+block_sz = 8192
+while True:
+    buffer = u.read(block_sz)
+    if (not buffer):
+        break
+    file_size_dl += len(buffer)
+    f.write(buffer)
+    status = ('%10d  [%3.2f%%]' % (file_size_dl, ((file_size_dl * 100.0) / file_size)))
+    status = (status + (chr(8) * (len(status) + 1)))
+    print(status, end=' ')
+f.close()","urllib.request.urlretrieve('http://example.com/file.gz', 'file.gz')"
+download a file over HTTP,"response = urllib.request.urlopen('http://www.example.com/')
+html = response.read()","urllib.request.urlretrieve('http://example.com/file.gz', 'file.gz')"
+download a file over HTTP,r = requests.get(url),"urllib.request.urlretrieve('http://example.com/file.gz', 'file.gz')"
+download a file over HTTP,"response = requests.get(url, stream=True)
+with open('10MB', 'wb') as handle:
+    for data in tqdm(response.iter_content()):
+        handle.write(data)","urllib.request.urlretrieve('http://example.com/file.gz', 'file.gz')"
+Python's argparse to show program's version with prog and version string formatting,"parser.add_argument('--version', action='version', version='%(prog)s 2.0')",parser.print_help()
+Remove key from dictionary in Python returning new dictionary,{i: d[i] for i in d if i != 'c'},"dict((k, v) for k, v in original_dict.items() if k != 'one')"
+Merging two pandas dataframes,"pd.merge(split_df, csv_df, on=['key'], suffixes=('_left', '_right'))","pd.merge(df1, df2, on='id')"
+Python regular expression split() string,"s.split(' ', 4)","re.split('(?<=\\?|!|\\.)', 'I love you')"
+How to read keyboard-input?,input('Enter your input:'),input('Enter something: ')
+Auto reloading python Flask app upon code changes,app.run(debug=True),app.run(debug=True)
+Python save list and read data from file,"pickle.dump(mylist, open('save.txt', 'wb'))","with open('test.txt', 'w') as f:
+    for i in range(10):
+        f.write(str(i) + '\n')"
+Numpy: Multiplying a matrix with a 3d tensor -- Suggestion,"scipy.tensordot(P, T, axes=[1, 1]).swapaxes(0, 1)","np.einsum('ji,i->j', A, B)"
+How to create nested lists in python?,"numpy.zeros((3, 3, 3))",[[0 for _ in range(3)] for _ in range(4)]
+Python: Cut off the last word of a sentence?,""""""" """""".join(content.split(' ')[:-1])",sentence.split()[-2]
+Numpy convert scalars to arrays,"x = np.asarray(x).reshape(1, -1)[(0), :]","np.array([1, 2, 3])"
+Finding the sum of a nested list of ints,"sum(sum(i) if isinstance(i, list) else i for i in L)",sum([sum(x) for x in l])
+Convert hex to float,"struct.unpack('!f', '470FC614'.decode('hex'))[0]","struct.unpack('d', binascii.unhexlify('0x123456789abcdef'))"
+Python: Perform an operation on each dictionary value,"my_dict.update((x, y * 2) for x, y in list(my_dict.items()))","dict((k, int(v)) for v in [1, 2, 3] for k in ['a', 'b', 'c'])"
+Running bash script from within python,"subprocess.call('sleep.sh', shell=True)",subprocess.call(['./my_script.sh'])
+How would you make a comma-separated string from a list?,""""""","""""".join(l)",""""""", """""".join(my_list)"
+How would you make a comma-separated string from a list?,"myList = ','.join(map(str, myList))",""""""", """""".join(my_list)"
+Print a list in reverse order with range()?,list(reversed(list(range(10)))),"print(list(range(10, 0, -1)))"
+How can i subtract two strings in python?,"print('lamp, bag, mirror'.replace('bag,', ''))",""""""", """""".join(my_list)"
+python reverse tokens in a string,"""""""."""""".join(s.split('.')[::-1])",""""""", """""".join(reversed(s.split(',')))"
+converting epoch time with milliseconds to datetime,datetime.datetime.fromtimestamp(s).strftime('%Y-%m-%d %H:%M:%S.%f'),datetime.datetime.fromtimestamp(epoch).strftime('%Y-%m-%d %H:%M:%S.%f')
+converting epoch time with milliseconds to datetime,"time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(1236472051807 / 1000.0))",datetime.datetime.fromtimestamp(epoch).strftime('%Y-%m-%d %H:%M:%S.%f')
+Getting the date of 7 days ago from current date in python,(datetime.datetime.now() - datetime.timedelta(days=7)).date(),(datetime.datetime.now() - datetime.timedelta(days=1))
+How can I sum a column of a list?,print(sum(row[column] for row in data)),"sum([1, 2, 3])"
+How can I sum a column of a list?,[sum(row[i] for row in array) for i in range(len(array[0]))],"sum([1, 2, 3])"
+How to encode text to base64 in python,"base64.b64encode(bytes('your string', 'utf-8'))",print(' '.join(chr(i)) for i in b)
+How can I combine dictionaries with the same keys in python?,"dict((k, [d[k] for d in dicts]) for k in dicts[0])","dict((k, v) for k, v in d1.items() if k != 'a')"
+How can I combine dictionaries with the same keys in python?,{k: [d[k] for d in dicts] for k in dicts[0]},"dict((k, v) for k, v in d1.items() if k != 'a')"
+How do I get the url parameter in a Flask view,request.args['myParam'],request.args.get('key')
+Identify duplicate values in a list in Python,"[k for k, v in list(Counter(mylist).items()) if v > 1]","set([1, 1, 2, 3]) == set([1, 2, 3])"
+How do you modify sys.path in Google App Engine (Python)?,"sys.path.insert(1, os.path.join(os.path.dirname(__file__), 'apps'))","sys.path.insert(0, 'path/to/your/app')"
+How do you modify sys.path in Google App Engine (Python)?,"sys.path.append(os.path.join(os.path.dirname(__file__), 'subdir'))","sys.path.insert(0, 'path/to/your/app')"
+Insert Null into SQLite3 in Python,"db.execute(""INSERT INTO present VALUES('test2', ?, 10)"", (None,))","cursor.execute('INSERT OR REPLACE INTO table VALUES (?, ?, ?)', (value1, value2, None))"
+Flattening a shallow list in Python,[image for menuitem in list_of_menuitems for image in menuitem],[x for y in [x for x in y for y in z] for z in y]
+Append elements of a set to a list in Python,a.extend(b),"my_set = set(my_input)
+new_list = [x for x in my_list if x not in my_set]"
+Append elements of a set to a list in Python,a.extend(list(b)),"my_set = set(my_input)
+new_list = [x for x in my_list if x not in my_set]"
+"Python, Pandas : write content of DataFrame into text File","np.savetxt('c:\\data\\np.txt', df.values, fmt='%d')","df.to_csv('filename.csv', index=False)"
+"Python, Pandas : write content of DataFrame into text File","df.to_csv('c:\\data\\pandas.txt', header=None, index=None, sep=' ', mode='a')","df.to_csv('filename.csv', index=False)"
+how to get the last part of a string before a certain character?,print(x.rpartition('-')[0]),"s.rsplit('\\', 1)[0]"
+how to get the last part of a string before a certain character?,"print(x.rsplit('-', 1)[0])","s.rsplit('\\', 1)[0]"
+FTP upload files Python,"ftp.storlines('STOR ' + filename, open(filename, 'r'))","ftp.storbinary('STOR myfile.txt', open('myfile.txt', 'rb'))"
+Write value to hidden element with selenium python script,"browser.execute_script(""document.getElementById('XYZ').value+='1'"")",driver.find_element_by_id('myId').send_keys('test')
+Combining two numpy arrays to form an array with the largest value from each array,"np.maximum([2, 3, 4], [1, 5, 2])","np.maximum.reduce([A, B])"
+How to print an entire list while not starting by the first item,print(l[3:] + l[:3]),print([x for x in l])
+loop over files,"for fn in os.listdir('.'):
+    if os.path.isfile(fn):
+        pass","for (root, subFolders, files) in os.walk(rootdir):
+    pass"
+loop over files,"for (root, dirs, filenames) in os.walk(source):
+    for f in filenames:
+        pass","for (root, subFolders, files) in os.walk(rootdir):
+    pass"
+Create random list of integers in Python,[int(1000 * random.random()) for i in range(10000)],"random_list = [randint(1, 9) for _ in range(10)]"
+Using %f with strftime() in Python to get microseconds,datetime.datetime.now().strftime('%H:%M:%S.%f'),datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')
+Build a GQL query (for Google App Engine) that has a condition on ReferenceProperty,"db.GqlQuery('SELECT * FROM Schedule WHERE station = $1', foo.key())","db.GqlQuery('SELECT * FROM MyTable WHERE someField = :1', my_value)"
+How to filter rows in pandas by regex,df.b.str.contains('^f'),df[df['column_name'].str.match(regex) == True]
+What is the best way to print a table with delimiters in Python,print('\n'.join('\t'.join(str(col) for col in row) for row in tab)),print('|'.join(['-'] * 10) + '\n')
+Pandas: Delete rows based on multiple columns values,"df.set_index(list('BC')).drop(tuples, errors='ignore').reset_index()",df = df[df['A'] != 'foo'].reset_index(drop=True)
+String Formatting in Python 3,"""""""({:d} goals, ${:d})"""""".format(self.goals, self.penalties)","""""""{0:.2f}"""""".format(19.95)"
+String Formatting in Python 3,"""""""({} goals, ${})"""""".format(self.goals, self.penalties)","""""""{0:.2f}"""""".format(19.95)"
+String Formatting in Python 3,"""""""({0.goals} goals, ${0.penalties})"""""".format(self)","""""""{0:.2f}"""""".format(19.95)"
+Convert list of lists to list of integers,[int(''.join(str(d) for d in x)) for x in L],[int(x) for x in l]
+Convert list of lists to list of integers,[''.join(str(d) for d in x) for x in L],[int(x) for x in l]
+Convert list of lists to list of integers,L = [int(''.join([str(y) for y in x])) for x in L],[int(x) for x in l]
+How to write a list to a file with newlines in Python3,myfile.write('\n'.join(lines)),"print('\n'.join(open('test.txt', 'w').read().split()) + '\n')"
+Removing an element from a list based on a predicate,"[x for x in ['AAT', 'XAC', 'ANT', 'TTA'] if 'X' not in x and 'N' not in x]",[x for x in lst if not predicate(x)]
+python regular expression to remove repeated words,"text = re.sub('\\b(\\w+)( \\1\\b)+', '\\1', text)","re.sub('(?<!\\S)(\\w+)-(\\w+)', '\\2', text)"
+Counting non zero values in each column of a dataframe in python,df.astype(bool).sum(axis=1),"df.apply(lambda x: sum(x != 0), axis=1)"
+Python match string if it does not start with X,"re.search('(?<!Distillr)\\\\AcroTray\\.exe', 'C:\\SomeDir\\AcroTray.exe')","re.match('^X', 'x')"
+String to list in Python,"""""""QH QD JC KD JS"""""".split()",list('hello')
+Parsing XML in Python with regex,"print(re.search('>.*<', line).group(0))","re.findall('<item><name>(\\w+)</name></item>', xml_string)"
+How to empty a file using Python,"open(filename, 'w').close()",f.write('')
+how to convert a string date into datetime format in python?,"datetime.datetime.strptime(string_date, '%Y-%m-%d %H:%M:%S.%f')","datetime.datetime.strptime('2010-05-14', '%Y-%m-%d').strftime('%Y-%m-%d %H:%M')"
+What's the fastest way to locate a list element within a list in python?,"[index for index, item in enumerate(thelist) if item[0] == '332']","[i for i, j in enumerate(a) if j == 4]"
+Python: trying to lower a string and remove non-alphanumeric characters aside from space,"re.sub('[^\\sa-zA-Z0-9]', '', text).lower().strip()","re.sub('[^0-9a-zA-Z]+', '*', my_string)"
+Python: trying to lower a string and remove non-alphanumeric characters aside from space,"re.sub('(?!\\s)[\\W_]', '', text).lower().strip()","re.sub('[^0-9a-zA-Z]+', '*', my_string)"
+Subscripting text in matplotlib labels,"plt.plot(x, y, label='H\u2082O')","plt.text(x, y, s, ha='right', va='bottom')"
+Subscripting text in matplotlib labels,"plt.plot(x, y, label='$H_2O$')","plt.text(x, y, s, ha='right', va='bottom')"
+Looping over a list in Python,[x for x in mylist if len(x) == 3],"for (i, x) in enumerate(my_list):
+    pass"
+Initialize a list of objects in Python,lst = [Object() for _ in range(100)],my_list = [MyClass() for _ in range(10)]
+Initialize a list of objects in Python,lst = [Object() for i in range(100)],my_list = [MyClass() for _ in range(10)]
+selenium how to get the content of href within some targeted class,self.driver.find_element_by_css_selector('.someclass a').get_attribute('href'),"driver.find_element_by_css_selector(""a[href^='javascript']"").get_attribute('innerHTML')"
+Joining Table/DataFrames with common Column in Python,"df1.merge(df2, on='Date_Time')","pd.merge(df1, df2, on='id')"
+insert variable values into a string in python,"'first string is: %s, second one is: %s' % (str1, 'geo.tif')","""""""{0} {1}"""""".format('foo', 'bar')"
+Split a string by a delimiter in python,[x.strip() for x in '2.MATCHES $$TEXT$$ STRING'.split('$$TEXT$$')],"s.split(',', 1)"
+check if a directory exists and create it if necessary,"if (not os.path.exists(directory)):
+    os.makedirs(directory)","os.makedirs(directory, exist_ok=True)"
+check if a directory exists and create it if necessary,"try:
+    os.makedirs(path)
+except OSError:
+    if (not os.path.isdir(path)):
+        raise","os.makedirs(directory, exist_ok=True)"
+check if a directory exists and create it if necessary,distutils.dir_util.mkpath(path),"os.makedirs(directory, exist_ok=True)"
+check if a directory exists and create it if necessary,"try:
+    os.makedirs(path)
+except OSError as exception:
+    if (exception.errno != errno.EEXIST):
+        raise","os.makedirs(directory, exist_ok=True)"
+Replace a substring when it is a separate word,"re.sub('\\bH3\\b', 'H1', text)","re.sub('(?<!\\w)([A-Z])', '\\1-', s)"
+Python: removing characters except digits from string,"re.sub('\\D', '', 'aas30dsa20')",""""""","""""".join(filter(str.isdigit, '1234567890'))"
+Python: removing characters except digits from string,""""""""""""".join([x for x in 'aas30dsa20' if x.isdigit()])",""""""","""""".join(filter(str.isdigit, '1234567890'))"
+"How to access a tag called ""name"" in BeautifulSoup",print(soup.find('name').string),soup.find('name')
+Iterate through PyMongo Cursor as key-value pair,"records = dict((record['_id'], record) for record in cursor)","for (key, value) in list(doc._asdict().items()):
+    pass"
+Python how to combine two matrices in numpy,"np.concatenate((A, B))","numpy.einsum('ji,i->j', A, B)"
+Python how to combine two matrices in numpy,"np.vstack((A, B))","numpy.einsum('ji,i->j', A, B)"
+how to check the character count of a file in python,os.stat(filepath).st_size,print(len(open('filename.txt').read()))
+count the occurrences of a list item,l.count('a'),sum(item.count('a') for item in some_list)
+count the occurrences of a list item,Counter(l),sum(item.count('a') for item in some_list)
+count the occurrences of a list item,"[[x, l.count(x)] for x in set(l)]",sum(item.count('a') for item in some_list)
+count the occurrences of a list item,"dict(((x, l.count(x)) for x in set(l)))",sum(item.count('a') for item in some_list)
+count the occurrences of a list item,l.count('b'),sum(item.count('a') for item in some_list)
+How to copy a file using python?,"shutil.copy(srcfile, dstdir)","shutil.copy2('/dir/file.ext', '/new/dir')"
+Efficient way to find the largest key in a dictionary with non-zero value,"max(k for k, v in x.items() if v != 0)","max(list(d.keys()), key=lambda k: d[k] if d[k] else 0)"
+Efficient way to find the largest key in a dictionary with non-zero value,"(k for k, v in x.items() if v != 0)","max(list(d.keys()), key=lambda k: d[k] if d[k] else 0)"
+Efficient way to find the largest key in a dictionary with non-zero value,"max(k for k, v in x.items() if v != 0)","max(list(d.keys()), key=lambda k: d[k] if d[k] else 0)"
+Re-read an open file Python,file.seek(0),"f = open('myfile', 'rU')"
+Coalesce values from 2 columns into a single column in a pandas dataframe,"df['c'] = np.where(df['a'].isnull, df['b'], df['a'])","df['value'] = df[['A', 'B']].fillna(0).astype(int)"
+python: Is this a wrong way to remove an element from a dict?,del d['ele'],del mydict[key]
+How can I subtract or add 100 years to a datetime field in the database in Django?,MyModel.objects.update(timestamp=F('timestamp') + timedelta(days=36524.25)),mymodel.objects.filter(date__year=2010).update(date=mymodel.objects.filter(date__year=2011).first().date() - timedelta(days=365 * 100))
+How to merge multiple lists into one list in python?,['it'] + ['was'] + ['annoying'],"[x for y, x in sorted(zip(Y, X))]"
+How to increment a value with leading zeroes?,str(int(x) + 1).zfill(len(x)),"int('0123456789ABCDEF'.replace('F', '0')) + 1"
+How can I check if a Pandas dataframe's index is sorted,all(df.index[:-1] <= df.index[1:]),df.index.is_sorted()
+Convert tuple to list,list(t),"list(('a', 'b', 4, 5))"
+Convert tuple to list,tuple(l),"list(('a', 'b', 4, 5))"
+Convert tuple to list and back,"level1 = map(list, level1)",list(t) + [None] + t[1:]
+how to send the output of pprint module to a log file,"pprint.pprint(dataobject, logFile)",logging.info(pprint.pformat(my_dict))
+Python Pandas: Get index of rows which column matches certain value,df.loc[df['BoolCol']],df[df['A'] == 0].index
+Python Pandas: Get index of rows which column matches certain value,df.iloc[np.flatnonzero(df['BoolCol'])],df[df['A'] == 0].index
+Python Pandas: Get index of rows which column matches certain value,df[df['BoolCol'] == True].index.tolist(),df[df['A'] == 0].index
+Python Pandas: Get index of rows which column matches certain value,df[df['BoolCol']].index.tolist(),df[df['A'] == 0].index
+How do I change directory back to my original working directory with Python?,os.chdir(owd),os.chdir('C:\\Users\\username\\Desktop\\Python\\test')
+How to insert strings with quotes and newlines into sqlite db with Python?,"c.execute(""INSERT INTO test VALUES (?, 'bar')"", (testfield,))","cursor.execute('INSERT OR REPLACE INTO table VALUES (?, ?, ?)', ('foo', 'bar\n', 'baz'))"
+"Python - how to convert a ""raw"" string into a normal string","""""""\\x89\\n"""""".decode('string_escape')","""""""This is my string"""""".format('a', 'b', 'c')"
+"Python - how to convert a ""raw"" string into a normal string",raw_string.decode('string_escape'),"""""""This is my string"""""".format('a', 'b', 'c')"
+"Python - how to convert a ""raw"" string into a normal string",raw_byte_string.decode('unicode_escape'),"""""""This is my string"""""".format('a', 'b', 'c')"
+Splitting a string with repeated characters into a list using regex,"[m.group(0) for m in re.finditer('(\\d)\\1*', s)]","re.findall('\\b([a-z])\\1+', s)"
+How to do a scatter plot with empty circles in Python?,"plt.scatter(np.random.randn(100), np.random.randn(100), facecolors='none')","scatter(x, y, color='green', marker='o')"
+How to do a scatter plot with empty circles in Python?,"plt.plot(np.random.randn(100), np.random.randn(100), 'o', mfc='none')","scatter(x, y, color='green', marker='o')"
+Deleting a div with a particlular class using BeautifulSoup,"soup.find('div', id='main-content').decompose()","div = soup.find('div', {'class': 'myClass'})"
+How to filter rows containing a string pattern from a Pandas dataframe,df[df['ids'].str.contains('ball')],"df[df['Name'].str.contains('^(\\w)(-\\w){0,2}$', regex=True)]"
+How to convert pandas index in a dataframe to a column?,"df.reset_index(level=0, inplace=True)","df.set_index(['Name'], inplace=True)"
+How to convert pandas index in a dataframe to a column?,df['index1'] = df.index,"df.set_index(['Name'], inplace=True)"
+How to convert pandas index in a dataframe to a column?,"df.reset_index(level=['tick', 'obs'])","df.set_index(['Name'], inplace=True)"
+Generic reverse of list items in Python,[x[::-1] for x in b],x[:] = [x[-1] for x in x[::-1]]
+"in Numpy, how to zip two 2-D arrays?","np.array([zip(x, y) for x, y in zip(a, b)])","np.einsum('ij,kj->jik', A, B)"
+"in Numpy, how to zip two 2-D arrays?","np.array(zip(a.ravel(), b.ravel()), dtype='i4,i4').reshape(a.shape)","np.einsum('ij,kj->jik', A, B)"
+How to convert a list of longs into a comma separated string in python,""""""","""""".join([str(i) for i in list_of_ints])",""""""","""""".join(map(str, l))"
+Posting raw data with Python,"requests.post(url, data=DATA, headers=HEADERS_DICT, auth=(username, password))","print(json.dumps(data, ensure_ascii=False))"
+Find last occurrence of character,'abcd}def}'.rfind('}'),len(s) - s.rfind(char) - 1
+Ending with a for loop in python,"print([item for item in [1, 2, 3]])","for i in range(10):
+    pass"
+transpose dictionary (extract all the values for one key from a list of dictionaries),"[(x['x'], x['y']) for x in d]",dict([item[1] for item in l])
+How to get the filename without the extension from a path in Python?,print(os.path.splitext(os.path.basename('hemanth.txt'))[0]),os.path.basename(path)
+Make dictionary from list with python,"dict(x[i:i + 2] for i in range(0, len(x), 2))","dict(zip(keys, values))"
+Merging a list of lists,"values = sum([['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']], [])",[x for y in x for x in y]
+"How to select rows in a DataFrame between two values, in Python Pandas?",df = df[(df['closing_price'] >= 99) & (df['closing_price'] <= 101)],df[(df['A'] > 1) | (df['B'] < -1)]
+Replace all occurrences of a string in a pandas dataframe (Python),"df.replace({'\n': '<br>'}, regex=True)","df['string'] = df['string'].replace('test', 'X')"
+Replace all occurrences of a string in a pandas dataframe (Python),"df.replace({'\n': '<br>'}, regex=True)","df['string'] = df['string'].replace('test', 'X')"
+Mapping a string into a list of pairs,"[(x + y) for x, y in zip(word, word[1:])]","map(list, zip('abcd', '1234'))"
+Mapping a string into a list of pairs,"list(map(lambda x, y: x + y, word[:-1], word[1:]))","map(list, zip('abcd', '1234'))"
+How do you extract a url from a string using python?,"print(re.findall('(https?://[^\\s]+)', myString))",urllib.parse.urlparse(s)
+How do you extract a url from a string using python?,"print(re.search('(?P<url>https?://[^\\s]+)', myString).group('url'))",urllib.parse.urlparse(s)
+"Remove all special characters, punctuation and spaces from string","re.sub('[^A-Za-z0-9]+', '', mystring)","re.sub('[^\\w\\s]', '', 'Hello, my name is... [a]lex.')"
+How to get a daterange of the 2nd Fridays of each month?,"pd.date_range('2016-01-01', freq='WOM-2FRI', periods=13)","dates = [datetime.date(2013, m + 1, y) for y, x in zip(years, days) if x.weekday() == 1]"
+Multidimensional array in Python,"matrix = [[a, b], [c, d], [e, f]]",a = [([0] * 3) for i in range(3)]
+How do I replace whitespaces with underscore and vice versa?,"mystring.replace(' ', '_')","re.sub('[\\s+]', '_', text)"
+How to get an absolute file path in Python,os.path.abspath('mydir/myfile.txt'),os.path.abspath(__file__)
+Is there a string-collapse library function in python?,""""""" """""".join(my_string.split())",print(' '.join(words))
+Get Filename Without Extension in Python,os.path.splitext(filename)[0],os.path.splitext(os.path.basename(filename))[0]
+How to sum elements in functional way,"[sum(l[:i]) for i, _ in enumerate(l)]",sum(a_list)
+Python Regex Split Keeps Split Pattern Characters,"""""""Docs/src/Scripts/temp"""""".replace('/', '/\x00/').split('\x00')","re.split('(?<=\\?|!|\\.)', 'What is your name?')"
+Shuffle columns of an array with Numpy,np.random.shuffle(np.transpose(r)),"A[:, np.random.permutation(A.shape[1])]"
+Copy all values in a column to a new column in a pandas dataframe,df['D'] = df['B'],df['new_column'] = df['column_to_copy'].copy()
+Find a value within nested json dictionary in python,list(data['A']['B'].values())[0]['maindata'][0]['Info'],any(item['name'] == 'My Value' for item in data)
+True for all characters of a string,all(predicate(x) for x in string),all(c in 'aeiou' for c in s)
+How to determine number of files on a drive with Python?,os.statvfs('/').f_files - os.statvfs('/').f_ffree,os.listdir('/home/user/Python')
+how to get a single result from a SQLite query in python?,cursor.fetchone()[0],cursor.fetchone()[0]
+How to convert a string list into an integer in python,"user_list = [int(number) for number in user_input.split(',')]","map(int, '42 0'.split())"
+How to convert a string list into an integer in python,"[int(s) for s in user.split(',')]","map(int, '42 0'.split())"
+Sorting a Python list by two criteria,"sorted(list, key=lambda x: (x[0], -x[1]))","sorted(a, key=lambda x: (x[2], x[1]), reverse=True)"
+"How to sort a list of objects , based on an attribute of the objects?","ut.sort(key=cmpfun, reverse=True)",my_list.sort(key=operator.attrgetter('age'))
+"How to sort a list of objects , based on an attribute of the objects?","ut.sort(key=lambda x: x.count, reverse=True)",my_list.sort(key=operator.attrgetter('age'))
+"How to sort a list of objects , based on an attribute of the objects?","ut.sort(key=lambda x: x.count, reverse=True)",my_list.sort(key=operator.attrgetter('age'))
+Click a href button with selenium and python?,driver.find_element_by_partial_link_text('Send').click(),"driver.find_element_by_css_selector('a[href^=""javascript:""]')"
+Click a href button with selenium and python?,driver.findElement(By.linkText('Send InMail')).click(),"driver.find_element_by_css_selector('a[href^=""javascript:""]')"
+Click a href button with selenium and python?,driver.find_element_by_link_text('Send InMail').click(),"driver.find_element_by_css_selector('a[href^=""javascript:""]')"
+Casting an int to a string in Python,'ME' + str(i),str(int('123'))
+Sorting data in DataFrame Pandas,"df.sort_values(['System_num', 'Dis'])","df.sort('year', ascending=False)"
+Prepend a line to an existing file in Python,"open('outfile', 'w').write('#test firstline\n' + open('infile').read())","open('example.txt', 'a').write('\nThis is my new content.')"
+Python sort a List by length of value in tuple,"l.sort(key=lambda t: len(t[1]), reverse=True)","sorted(lst, key=lambda x: len(x))"
+Split by suffix with Python regular expression,"re.findall('\\b(\\w+)d\\b', s)","re.split('\\.\\s', 'foo bar baz')"
+python's re: return True if regex contains in the string,"bool(re.search('ba[rzd]', 'foobarrrr'))","re.search('(?=aa)[^a]*a', 'aaa')"
+Removing duplicates in lists,list(set(t)),list(dict.fromkeys(list1).union(list2))
+Removing duplicates in lists,list(set(source_list)),list(dict.fromkeys(list1).union(list2))
+Removing duplicates in lists,list(OrderedDict.fromkeys('abracadabra')),list(dict.fromkeys(list1).union(list2))
+How to make List from Numpy Matrix in Python,numpy.array(a).reshape(-1).tolist(),numpy.array(list(zip(*A))[0])
+How to make List from Numpy Matrix in Python,numpy.array(a)[0].tolist(),numpy.array(list(zip(*A))[0])
+Beautifulsoup - nextSibling,print(soup.find(text='Address:').findNext('td').contents[0]),next_sibling Españas
+Converting lists of tuples to strings Python,""""""" """""".join([('%d@%d' % t) for t in l])","' '.join(''.join(map(str, i)) for i in l)"
+Converting lists of tuples to strings Python,""""""" """""".join([('%d@%d' % (t[0], t[1])) for t in l])","' '.join(''.join(map(str, i)) for i in l)"
+Splinter or Selenium: Can we get current html page after clicking a button?,driver.execute_script('return document.documentElement.outerHTML;'),driver.find_element_by_class_name('myClass').click()
+Find a specific pattern (regular expression) in a list of strings (Python),"[i for i in teststr if re.search('\\d+[xX]', i)]","re.findall('(?=(a.*?b))', 'abacaba')"
+Selecting with complex criteria from pandas.DataFrame,df['A'][(df['B'] > 50) & (df['C'] == 900)],df[(df['A'] > 1) | (df['B'] < -1)]
+How to sort dictionaries by keys in Python,sorted(o.items()),"sorted(list(d.items()), key=lambda x: x[0])"
+How to sort dictionaries by keys in Python,sorted(d),"sorted(list(d.items()), key=lambda x: x[0])"
+How to sort dictionaries by keys in Python,sorted(d.items()),"sorted(list(d.items()), key=lambda x: x[0])"
+convert strings into integers,int('1'),"map(int, '100000'.split('0'))"
+convert strings into integers,int(),"map(int, '100000'.split('0'))"
+convert strings into integers,"T2 = [map(int, x) for x in T1]","map(int, '100000'.split('0'))"
+How to call a shell script from python code?,subprocess.call(['./test.sh']),os.system('your_shell_script.sh')
+How to call a shell script from python code?,subprocess.call(['notepad']),os.system('your_shell_script.sh')
+Interleaving two lists in Python,"[val for pair in zip(l1, l2) for val in pair]","zip(a, b)"
+Base64 encoding in Python 3,encoded = base64.b64encode('data to be encoded'),print(urllib.parse.quote(s))
+Base64 encoding in Python 3,encoded = 'data to be encoded'.encode('ascii'),print(urllib.parse.quote(s))
+Parsing CSV / tab-delimited txt file with Python,"lol = list(csv.reader(open('text.txt', 'rb'), delimiter='\t'))","csvfile = open('filename.csv', 'rb')
+reader = csv.reader(csvfile, delimiter=',')
+for row in reader:
+    pass"
+Python - Access object attributes as in a dictionary,"getattr(my_object, my_str)","dict((attr, getattr(myobj, attr)) for attr in ('color', 'age'))"
+list of dicts to/from dict of lists,"print(dict(zip(LD[0], zip(*[list(d.values()) for d in LD]))))","dict((k, [d[k] for k in list(d.keys()) if 'A' in k]) for d in my_list)"
+How do I sum the first value in each tuple in a list of tuples in Python?,sum([pair[0] for pair in list_of_pairs]),sum(x[0] for x in l)
+Convert unicode string dictionary into dictionary in python,"d = ast.literal_eval(""{'code1':1,'code2':1}"")","dict((str(i['code']), i) for i in mylist)"
+Find all words in a string that start with the $ sign in Python,[word for word in mystring.split() if word.startswith('$')],"re.findall('^\\$[A-Za-z]*', s)"
+How to remove any URL within a string in Python,"text = re.sub('^https?:\\/\\/.*[\\r\\n]*', '', text, flags=re.MULTILINE)","re.sub('http://\\S+|https://\\S+', '', 'http://www.stackoverflow.com')"
+How to find all elements in a numpy 2-dimensional array that match a certain list?,"np.where(np.in1d(A, [1, 3, 4]).reshape(A.shape), A, 0)","np.in1d(a, b).nonzero()[0]"
+Calculate mean across dimension in a 2D array,"np.mean(a, axis=1)","np.mean(a, axis=0)"
+Running R script from python,"subprocess.call(['/usr/bin/Rscript', '--vanilla', '/pathto/MyrScript.r'])","subprocess.call(['Rscript', 'your_script.R'])"
+Running R script from python,"subprocess.call('/usr/bin/Rscript --vanilla /pathto/MyrScript.r', shell=True)","subprocess.call(['Rscript', 'your_script.R'])"
+How to add a header to a csv file in Python?,writer.writeheader(),writer.writerow(['header'])
+Pandas Dataframe: Replacing NaN with row average,"df.fillna(df.mean(axis=1), axis=1)","df.fillna(method='ffill', inplace=True)"
+Python: Converting Epoch time into the datetime,"time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(1347517370))",datetime.datetime.fromtimestamp(epoch_time).strftime('%Y-%m-%d %H:%M:%S')
+Calling a base class's classmethod in Python,"super(Derived, cls).do(a)","super(MyClass, self).method()"
+selecting rows in numpy ndarray based on the value of two columns,"a[np.where((a[:, (0)] == 0) * (a[:, (1)] == 1))]","A[(np.arange(2, 10), A[:, (2)]) == (3, 4)]"
+Python regex separate space-delimited words into a list,"re.split(' +', 'hello world sample text')","re.split(' +', 'a b c d e f g')"
+Length of longest word in a list,"len(max(words, key=len))",max(len(x) for x in words if len(x) > 0)
+accessing python dictionary,result[0]['from_user'],print([item for item in d if item[1] == 3])
+Save line in file to list,[line.split() for line in open('File.txt')],lines = [line.rstrip('\n') for line in open('filename')]
+Python: Best Way to Exchange Keys with Values in a Dictionary?,"res = dict((v, k) for k, v in a.items())","dict((v, k) for k, v in list(d.items()))"
+creating a tmp file in python,"new_file = open('path/to/FILE_NAME.ext', 'w')","f = open('/tmp', 'w')"
+How to count distinct values in a column of a pandas group by object?,"df.groupby(['col1', 'col2'])['col3'].nunique().reset_index()",df.groupby(['A']).nunique().reset_index()
+Check for a key pattern in a dictionary in python,any(key.startswith('EMP$$') for key in dict1),"if ('key1' in list(d.keys()) | 'key2' in list(d.keys())):
+    pass"
+Check for a key pattern in a dictionary in python,"[value for key, value in list(dict1.items()) if key.startswith('EMP$$')]","if ('key1' in list(d.keys()) | 'key2' in list(d.keys())):
+    pass"
+"python, best way to convert a pandas series into a pandas dataframe","pd.DataFrame({'email': sf.index, 'list': sf.values})","df = pd.DataFrame(df['values'], columns=['value'])"
+printing tab-separated values of a list,"print('\t'.join(map(str, list)))",print('\t'.join([str(x) for x in l]))
+Python unicode string with UTF-8?,print('\xd0\xbf\xd1\x80\xd0\xb8'.encode('raw_unicode_escape')),print(s.decode('utf-8'))
+Python unicode string with UTF-8?,'Sopet\xc3\xb3n'.encode('latin-1').decode('utf-8'),print(s.decode('utf-8'))
+How to adjust the quality of a resized image in Python Imaging Library?,"image = image.resize((x, y), Image.ANTIALIAS)","img = Image.open('image.jpg')
+img = img.resize((800, 600), Image.ANTIALIAS)"
+"Regex, find pattern only in middle of string","re.findall('n(?<=[^n]n)n+(?=[^n])(?i)', s)","re.findall('(?<=a)([^\\w]+)(?=[^\\w])', 'abac')"
+how to show Percentage in python,print('{0:.0f}%'.format(1.0 / 3 * 100)),print('Total Score: {}%'.format(score * 100))
+Sort a list of dicts by dict values,mylist.sort(key=lambda x: x['title']),"sorted(l, key=lambda x: list(x.values()), reverse=True)"
+Sort a list of dicts by dict values,l.sort(key=lambda x: x['title']),"sorted(l, key=lambda x: list(x.values()), reverse=True)"
+Sort a list of dicts by dict values,"l.sort(key=lambda x: (x['title'], x['title_url'], x['id']))","sorted(l, key=lambda x: list(x.values()), reverse=True)"
+finding n largest differences between two lists,"heapq.nlargest(10, range(len(l1)), key=lambda i: abs(l1[i] - l2[i]))","sorted(list(itertools.combinations(a, 2)), key=lambda x: abs(x[1] - b))[:n]"
+Finding multiple attributes within the span tag in Python,"soup.find_all('span', {'class': 'starGryB sp'})","re.findall('class=""tag-\\d+"">(.*?)</span>', text)"
+Pandas writing dataframe to other postgresql schema,"df.to_sql('test', engine, schema='a_schema')","df.to_sql('my_table', con, if_exists='replace')"
+Regular Expression to find brackets in a string,"brackets = re.sub('[^(){}[\\]]', '', s)","re.findall('\\[|\\]', 'a[b[c]d[e]]f[g[h]]')"
+Removing duplicates from list of lists in Python,"list(dict((x[0], x) for x in L).values())",[x for x in set(y) for y in x]
+Reading a file without newlines,[line.rstrip('\n') for line in file],"f = open('myfile')
+s = f.read()
+f.close()"
+get item's position in a list,"[i for (i, x) in enumerate(testlist) if (x == 1)]",list.index('a')
+get item's position in a list,"[i for (i, x) in enumerate(testlist) if (x == 1)]",list.index('a')
+get item's position in a list,"for i in [i for (i, x) in enumerate(testlist) if (x == 1)]:
+    pass",list.index('a')
+get item's position in a list,"for i in (i for (i, x) in enumerate(testlist) if (x == 1)):
+    pass",list.index('a')
+get item's position in a list,"gen = (i for (i, x) in enumerate(testlist) if (x == 1))
+for i in gen:
+    pass",list.index('a')
+get item's position in a list,print(testlist.index(element)),list.index('a')
+get item's position in a list,"try:
+    print(testlist.index(element))
+except ValueError:
+    pass",list.index('a')
+Find the maximum value in a list of tuples in Python,"max(lis, key=lambda item: item[1])[0]","max(list_of_tuples, key=lambda x: x[1])"
+Find the maximum value in a list of tuples in Python,"max(lis, key=itemgetter(1))[0]","max(list_of_tuples, key=lambda x: x[1])"
+How do I simulate a progress counter in a command line application in Python?,time.sleep(1),"print('Total number of files processed: {}/{} ({:.2f}%)\n'.format(processed, total, processed / total * 100))"
+Tuple conversion to a string,""""""", """""".join('(' + ', '.join(i) + ')' for i in L)",""""""", """""".join([str(x) for x in my_list])"
+Default value for field in Django model,"b = models.CharField(max_length=7, default='0000000', editable=False)",default = None
+How do I perform secondary sorting in python?,"sorted(list5, lambda x: (degree(x), x))","a.sort(key=lambda x: (-x[1], x[0]))"
+How do I perform secondary sorting in python?,"sorted(list5, key=lambda vertex: (degree(vertex), vertex))","a.sort(key=lambda x: (-x[1], x[0]))"
+Python: convert list to generator,"(n for n in [1, 2, 3, 5])",list = iter(list)
+Remove multiple items from list in Python,"newlist = [v for i, v in enumerate(oldlist) if i not in removelist]",a[:] = [x for x in a if 'foo' not in x]
+Deleting a specific line in a file (python),"f = open('yourfile.txt', 'w')",f.write('new content\n')
+Attribute getters in python,"getattr(obj, 'attr')",self.name = var
+How do I convert tuple of tuples to list in one line (pythonic)?,"from functools import reduce
+reduce(lambda a, b: a + b, (('aa',), ('bb',), ('cc',)))",list(it)
+How do I convert tuple of tuples to list in one line (pythonic)?,"map(lambda a: a[0], (('aa',), ('bb',), ('cc',)))",list(it)
+Python Pandas: How to replace a characters in a column of a dataframe?,"df['range'].replace(',', '-', inplace=True)","df['column_name'].str.replace('a', 'X')"
+inverse of zip,"zip(*[('a', 1), ('b', 2), ('c', 3), ('d', 4)])",list(zip(*reversed(a)))
+inverse of zip,"zip(*[('a', 1), ('b', 2), ('c', 3), ('d', 4)])",list(zip(*reversed(a)))
+inverse of zip,"result = ([a for (a, b) in original], [b for (a, b) in original])",list(zip(*reversed(a)))
+inverse of zip,"result = ((a for (a, b) in original), (b for (a, b) in original))",list(zip(*reversed(a)))
+inverse of zip,"zip(*[('a', 1), ('b', 2), ('c', 3), ('d', 4), ('e',)])",list(zip(*reversed(a)))
+inverse of zip,"map(None, *[('a', 1), ('b', 2), ('c', 3), ('d', 4), ('e',)])",list(zip(*reversed(a)))
+Python JSON serialize a Decimal object,json.dumps(Decimal('3.9')),"json.dumps({'amount': round(amount, 2)})"
+Add key to a dictionary,d['mynewkey'] = 'mynewvalue',"default_dict.setdefault(key, []).append(value)"
+Add key to a dictionary,"data.update({'a': 1, })","default_dict.setdefault(key, []).append(value)"
+Add key to a dictionary,data.update(dict(a=1)),"default_data.setdefault('key', 'value')"
+Add key to a dictionary,data.update(a=1),"default_data.setdefault('key', 'value')"
+Is there a one line code to find maximal value in a matrix?,max([max(i) for i in matrix]),max(row for row in zip(*a))
+Python - how to round down to 2 decimals,"answer = str(round(answer, 2))","round(10.95, 2)"
+Extract IP address from an html string (python),"ip = re.findall('[0-9]+(?:\\.[0-9]+){3}', s)","re.findall('http://\\S+|www\\.\\S+', s)[0]"
+How do I filter a pandas DataFrame based on value counts?,df.groupby('A').filter(lambda x: len(x) > 1),df.groupby(df['A'].map(lambda x: df['B'].value_counts()[x]))
+Converting a string into a list in Python,[x for x in myfile.splitlines() if x != ''],[int(s) for s in '42'.split()]
+Converting a string into a list in Python,"lst = map(int, open('filename.txt').readlines())",[int(s) for s in '42'.split()]
+Adding Colorbar to a Spectrogram,"plt.colorbar(mappable=mappable, cax=ax3)","plt.colorbar(mpl.cm.ScalarMappable(norm=mpl.colors.LogNorm()), ax=ax)"
+Count most frequent 100 words from sentences in Dataframe Pandas,Counter(' '.join(df['text']).split()).most_common(100),df.groupby('text').size().reset_index(name='count')[:10]
+Python split a string using regex,"re.findall('(.+?):(.+?)\\b ?', text)","re.split('\\s*\\S\\s*', 'a b c d e f g')"
+Generate all subsets of size k (containing k elements) in Python,"list(itertools.combinations((1, 2, 3), 2))","list(itertools.combinations(list(range(10)), 2))"
+"Python: How to get a value of datetime.today() that is ""timezone aware""?",datetime.now(pytz.utc),datetime.datetime.now(tz=datetime.timezone.utc)
+Python: How to remove empty lists from a list?,list2 = [x for x in list1 if x != []],[my_list for my_list in my_list if my_list]
+Python: How to remove empty lists from a list?,list2 = [x for x in list1 if x],[my_list for my_list in my_list if my_list]
+Django view returning json without using template,"return HttpResponse(data, mimetype='application/json')","return JsonResponse({'message': 'Hello, world!'})"
+regex to get all text outside of brackets,"re.findall('(.*?)\\[.*?\\]', example_str)","re.findall('\\[(\\w+)\\]', s)"
+regex to get all text outside of brackets,"re.findall('(.*?)(?:\\[.*?\\]|$)', example_str)","re.findall('\\[(\\w+)\\]', s)"
+Matching multiple regex patterns with the alternation operator?,"re.findall('\\(.+?\\)|\\w', '(zyx)bc')",re.compile('(a|B)')
+Matching multiple regex patterns with the alternation operator?,"re.findall('\\((.*?)\\)|(\\w)', '(zyx)bc')",re.compile('(a|B)')
+Matching multiple regex patterns with the alternation operator?,"re.findall('\\(.*?\\)|\\w', '(zyx)bc')",re.compile('(a|B)')
+Perform a string operation for every element in a Python list,elements = ['%{0}%'.format(element) for element in elements],print(' '.join([''.join(x.split()) for x in l]))
+start python script as background process from within a python script,"subprocess.Popen(['background-process', 'arguments'])","os.system('start ""myapp.exe""')"
+Python dictionary: Get list of values for list of keys,[mydict[x] for x in mykeys],[d['value'] for d in l]
+Create dictionary from lists of keys and multiple values,"dict([('Name', 'Joe'), ('Age', 22)])","dict(zip(keys, repeat(values)))"
+Numpy - Averaging multiple columns of a 2D array,"data.reshape(-1, j).mean(axis=1).reshape(data.shape[0], -1)","np.mean(A, axis=0)"
+Replace all quotes in a string with escaped quotes?,"print(s.encode('unicode-escape').replace('""', '\\""'))","re.sub('(""\"")', '\'"", \'', s)"
+Partitioning a string in Python by a regular expression,"re.split('(\\W+)', s)","re.split('\\.\\s', 'a . b c')"
+plotting stacked barplots on a panda data frame,"df.plot(kind='barh', stacked=True)","df.groupby('category').sum().plot(kind='bar', stacked=True)"
+How to reverse a dictionary in Python?,{i[1]: i[0] for i in list(myDictionary.items())},"dict((v, k) for k, v in list(d.items()))"
+finding index of multiple items in a list,"[i for i, j in enumerate(myList) if 'how' in j.lower() or 'what' in j.lower()]","[i for i, j in enumerate(['foo', 'bar', 'baz']) if j == 'foo']"
+find out if a Python object is a string,"isinstance(obj, str)","isinstance(s, str)"
+find out if a Python object is a string,"isinstance(o, str)","isinstance(s, str)"
+find out if a Python object is a string,(type(o) is str),"isinstance(s, str)"
+find out if a Python object is a string,"isinstance(o, str)","isinstance(s, str)"
+find out if a Python object is a string,"isinstance(obj_to_test, str)","isinstance(s, str)"
+take the content of a list and append it to another list,list2.extend(list1),a.append(b)
+take the content of a list and append it to another list,list1.extend(mylog),a.append(b)
+take the content of a list and append it to another list,c.extend(a),a.append(b)
+take the content of a list and append it to another list,"for line in mylog:
+    list1.append(line)",a.append(b)
+Appending tuples to lists,"b.append((a[0][0], a[0][2]))","my_list.append((random.randint(1, 6)))"
+Where do I get a SECRET_KEY for Flask?,app.config['SECRET_KEY'] = 'Your_secret_string',app.config['SECRET_KEY'] = 'your_secret_key'
+How to unpack a Series of tuples in Pandas?,"pd.DataFrame(out.tolist(), columns=['out-1', 'out-2'], index=out.index)","pd.concat([df, pd.DataFrame(df.T.tolist())], axis=1)"
+"How to find the position of an element in a list , in Python?",[x for x in range(len(stocks_list)) if stocks_list[x] == 'MSFT'],"try:
+    i, j = next(i for (i, x) in enumerate(a) if x == 42)
+except StopIteration:
+    pass"
+Is it possible to wrap the text of xticks in matplotlib in python?,"ax.set_xticklabels(labels, rotation=45)","plt.xticks(xticks, ['10', '20', '30'])"
+How to remove symbols from a string with Python?,"re.sub('[^\\w]', ' ', s)","print(re.sub('[^a-zA-Z]*', '', 'Hello, 123 world!'))"
+get current directory - Python,os.path.basename(os.path.dirname(os.path.realpath(__file__))),os.getcwd()
+Regex and Octal Characters,"print(re.findall(""'\\\\[0-7]{1,3}'"", str))","re.findall('\\d+', '123abc456defg7890')"
+Python split string based on regex,"re.split('[ ](?=[A-Z]+\\b)', input)","re.split('\\s*\\S\\s*', 'a b c d e f g')"
+Python split string based on regex,"re.split('[ ](?=[A-Z])', input)","re.split('\\s*\\S\\s*', 'a b c d e f g')"
+Using Python Requests to send file and JSON in single request,"r = requests.post(url, files=files, headers=headers, data=data)","requests.post('http://example.com/upload', files={'file': open('my_file.txt', 'rb')}, data=json.dumps({'key1': 'value1', 'key2': 'value2'}))"
+How to write bytes to a file in Python 3 without knowing the encoding?,"open('filename', 'wb').write(bytes_)",f.write(b'\x47\x6f\x20\x57\x6f\x20')
+Mapping dictionary value to list,[dct[k] for k in lst],[list(item) for item in d.values()]
+How to find duplicate names using pandas?,x.set_index('name').index.get_duplicates(),df['name'].drop_duplicates().reset_index(drop=True)
+Truncating floats in Python,"round(1.923328437452, 3)",print(('%.3f' % 1234567890))
+Order list by date (String and datetime),"sorted(li, key=lambda x: datetime.strptime(x[1], '%d/%m/%Y'), reverse=True)","sorted(l, key=lambda x: datetime.datetime.strptime(x[2], '%Y-%m-%d %H:%M:%S'))"
+Move radial tick labels on a polar plot in matplotlib,ax.set_rlabel_position(135),"plt.xticks([0, 1])"
+How to check if a path is absolute path or relative path in cross platform way with Python?,os.path.isabs(my_path),os.path.isabs(path)
+Counting the Number of keywords in a dictionary in python,len(list(yourdict.keys())),sum(len(k) for k in list(d.values()))
+Counting the Number of keywords in a dictionary in python,len(set(open(yourdictfile).read().split())),sum(len(k) for k in list(d.values()))
+Pandas dataframe get first row of each group,df.groupby('id').first(),df.groupby('group').first()
+Splitting a list in a Pandas cell into multiple columns,"pd.concat([df[0].apply(pd.Series), df[1]], axis=1)","df[['A', 'B', 'C']].apply(pd.Series, axis=1).add_prefix('D')"
+Extracting specific src attributes from script tags,"re.findall('src=""js/([^""]*\\bjquery\\b[^""]*)""', data)","re.findall('src=""(\\w+)""', html)"
+Most efficient way to convert items of a list to int and sum them up,"sum(int(float(item)) for item in [_f for _f in ['', '3.4', '', '', '1.0'] if _f])","sum(map(int, str(item)))"
+How to use subprocess when multiple arguments contain spaces?,subprocess.Popen(['c:\\Program Files\\VMware\\VMware Server\\vmware-cmd.bat']),"subprocess.call('echo ""one two three""', shell=True)"
+how to reverse a priority queue in Python without using classes?,"q.put((-n, n))","heapq.nlargest(3, key=operator.itemgetter(1))"
+pandas plot dataframe barplot with colors by category,"df['group'].plot(kind='bar', color=['r', 'g', 'b', 'r', 'g', 'b', 'r'])",df.groupby('category').size().plot(kind='bar')
+Python regex for MD5 hash,"re.findall('([a-fA-F\\d]{32})', data)","re.search('^[^\\x00-\\x7f]{16}$', re.sub('[^\\x00-\\x7f]', '', s))"
+Getting the length of an array,len(my_list),len(a)
+Getting the length of an array,len(l),len(a)
+Getting the length of an array,len(s),len(a)
+Getting the length of an array,len(my_tuple),len(a)
+Getting the length of an array,len(my_string),len(a)
+remove escape character from string,"""""""\\a"""""".decode('string_escape')","s = s.replace('\\', '')"
+Python string replace two things at once?,"""""""obama"""""".replace('a', '%temp%').replace('b', 'a').replace('%temp%', 'b')","""""""Hello {name}, how are you {name}"""""".format(name='Bob')"
+How do I remove/delete a folder that is not empty with Python?,shutil.rmtree('/folder_name'),os.rmdir()
+in pandas how can I groupby weekday() for a datetime column?,data['weekday'] = data['my_dt'].apply(lambda x: x.weekday()),df.groupby(df['dt'].dt.week).size().reset_index()
+How to sort Counter by value? - python,"sorted(x, key=x.get, reverse=True)","sorted(list(counter.values()), key=counter.get)"
+How to sort Counter by value? - python,"sorted(list(x.items()), key=lambda pair: pair[1], reverse=True)","sorted(list(counter.values()), key=counter.get)"
+Append a NumPy array to a NumPy array,"np.vstack((a, b))","np.concatenate([A, A2], axis=0)"
+numpy concatenate two arrays vertically,"print(concatenate((a, b), axis=0))","np.concatenate((A, B), axis=0)"
+numpy concatenate two arrays vertically,"print(concatenate((a, b), axis=1))","np.concatenate((A, B), axis=0)"
+numpy concatenate two arrays vertically,"c = np.r_[(a[None, :], b[None, :])]","np.concatenate((A, B), axis=0)"
+numpy concatenate two arrays vertically,"np.array((a, b))","np.concatenate((A, B), axis=0)"
+"How can I do DNS lookups in Python, including referring to /etc/hosts?","print(socket.getaddrinfo('google.com', 80))",print(socket.gethostbyname('8.8.8.8'))
+How to update a subset of a MultiIndexed pandas DataFrame,"df.xs('sat', level='day', drop_level=False)","df.loc[(df.index.get_level_values(0) == 'A'), ('var1', 'B')]"
+How do I return a 401 Unauthorized in Django?,"return HttpResponse('Unauthorized', status=401)","return HttpResponse('Unauthorized', status=401)"
+How to dynamically select template directory to be used in flask?,"Flask(__name__, template_folder='wherever')","app.config['TEMPLATES_DIR'] = os.path.join(os.getcwd(), 'templates')"
+How do I INSERT INTO t1 (SELECT * FROM t2) in SQLAlchemy?,session.execute('INSERT INTO t1 (SELECT * FROM t2)'),session.query(t1).filter_by(id=1).update({'a': 42})
+Sorting a list of lists in Python,c2.sort(key=lambda row: row[2]),"sorted(a, key=lambda x: x[1])"
+Sorting a list of lists in Python,"c2.sort(key=lambda row: (row[2], row[1], row[0]))","sorted(a, key=lambda x: x[1])"
+Sorting a list of lists in Python,"c2.sort(key=lambda row: (row[2], row[1]))","sorted(a, key=lambda x: x[1])"
+Non-ASCII characters in Matplotlib,"matplotlib.rc('font', **{'sans-serif': 'Arial', 'family': 'sans-serif'})","plt.savefig('filename.png', dpi=1000, format='png')"
+Pandas datetime column to ordinal,df['date'].apply(lambda x: x.toordinal()),df['date'].dt.to_period('M') + 1
+Get HTML Source of WebElement in Selenium WebDriver using Python,element.get_attribute('innerHTML'),"print(selenium.find_element_by_xpath(""//div[@id='root']/a[text()='Click Here']"").get_attribute('outerHTML'))"
+Most efficient way to get the integer index of a key in pandas,df.index.get_loc('bob'),df.index[df['A'].map(int)]
+open a terminal from python,"os.system('gnome-terminal -e \'bash -c ""sudo apt-get update; exec bash""\'')",os.system('start excel.exe')
+Python - How to declare and add items to an array?,my_dict.update({'third_key': 1}),myArray = []
+Python - How to declare and add items to an array?,my_list = [],myArray = []
+Python - How to declare and add items to an array?,my_list.append(12),myArray = []
+Add entry to list and remove first one in Python,"myList.insert(0, 'wuggah')","my_list.insert(0, 1)"
+Converting a hex-string representation to actual bytes in Python,"""""""\\xF3\\xBE\\x80\\x80"""""".replace('\\x', '').decode('hex')","struct.unpack('8s', s)"
+How to select the last column of dataframe,df[df.columns[-1]],"df.iloc[:, (-1)]"
+How to get a value from a Pandas DataFrame and not the index and object type,"df.loc[df['Letters'] == 'C', 'Letters'].values[0]",df['a'].iloc[0]
+Converting two lists into a matrix,"np.column_stack(([1, 2, 3], [4, 5, 6]))","np.vstack(np.meshgrid(a, b)).reshape(2, -1).T"
+determine the variable type,type(i),type(d)
+determine the variable type,type(v),type(d)
+determine the variable type,type(v),type(d)
+determine the variable type,type(v),type(d)
+determine the variable type,type(v),type(d)
+determine the variable type,print(type(variable_name)),type(d)
+Get the nth item of a generator in Python,"next(itertools.islice(range(10), 5, 5 + 1))","next(it, None)"
+printing double quotes around a variable,"print('""{}""'.format(word))","print('""""""{0}"""""".format({1})'.format('foo', 'bar'))"
+Python concat string with list,""""""" """""".join(list)",""""""", """""".join(my_list)"
+Extending a list of lists in Python?,y = [[] for n in range(2)],"a.append([1, 2])"
+How do you read a file into a list in Python?,"data = [line.strip() for line in open('C:/name/MyDocuments/numbers', 'r')]",lines = [line.rstrip('\n') for line in open('myfile')]
+How to delete all instances of a character in a string in python?,""""""""""""".join([char for char in 'it is icy' if char != 'i'])",""""""""""""".join(c for c in my_string if c != 'a')"
+How to delete all instances of a character in a string in python?,"re.sub('i', '', 'it is icy')",""""""""""""".join(c for c in my_string if c != 'a')"
+How to delete all instances of a character in a string in python?,"""""""it is icy"""""".replace('i', '')",""""""""""""".join(c for c in my_string if c != 'a')"
+How to delete all instances of a character in a string in python?,""""""""""""".join([char for char in 'it is icy' if char != 'i'])",""""""""""""".join(c for c in my_string if c != 'a')"
+How to drop rows of Pandas DataFrame whose value in certain columns is NaN,df.dropna(subset=[1]),"df.dropna(subset=['A', 'B'])"
+Searching a list of objects in Python,[x for x in myList if x.n == 30],[x for x in my_list if x.property == 'some value']
+converting list of string to list of integer,nums = [int(x) for x in intstringlist],[int(x) for x in str_list]
+converting list of string to list of integer,"map(int, eval(input('Enter the unfriendly numbers: ')))",[int(x) for x in str_list]
+print in Python without newline or space,sys.stdout.write('.'),print('Hello\nWorld')
+Python float to int conversion,int(round(2.51 * 100)),int(round(a))
+Find all files in directory with extension .txt,"os.chdir('/mydir')
+for file in glob.glob('*.txt'):
+    pass","for (root, subFolders, files) in os.walk(directory):
+    for file in files:
+        if file.endswith('.txt'):
+            pass"
+Find all files in directory with extension .txt,"for file in os.listdir('/mydir'):
+    if file.endswith('.txt'):
+        pass","for (root, subFolders, files) in os.walk(directory):
+    for file in files:
+        if file.endswith('.txt'):
+            pass"
+Find all files in directory with extension .txt,"for (root, dirs, files) in os.walk('/mydir'):
+    for file in files:
+        if file.endswith('.txt'):
+            pass","for (root, subFolders, files) in os.walk(directory):
+    for file in files:
+        if file.endswith('.txt'):
+            pass"
+Pandas (python) plot() without a legend,df.plot(legend=False),df.plot(kind='bar')
+loop through an IP address range,"for i in range(256):
+    for j in range(256):
+        ip = ('192.168.%d.%d' % (i, j))
+        print(ip)","for ip in range(192, 198):
+    pass"
+loop through an IP address range,"for (i, j) in product(list(range(256)), list(range(256))):
+    pass","for ip in range(192, 198):
+    pass"
+loop through an IP address range,"generator = iter_iprange('192.168.1.1', '192.168.255.255', step=1)","for ip in range(192, 198):
+    pass"
+Python/Numpy: Convert list of bools to unsigned int,"sum(1 << i for i, b in enumerate(x) if b)","np.array([1, 0, 1], dtype=np.uint8)"
+Python: How to write multiple strings in one line?,"target.write('%r\n%r\n%r\n' % (line1, line2, line3))","""""""Hello {0}, how are you {1}"""""".format('Tom', 'Bob')"
+How to flatten a hetrogenous list of list into a single list in python?,"[y for x in data for y in (x if isinstance(x, list) else [x])]",flat_list = [item for sublist in l for item in sublist]
+"In Python, is it possible to escape newline characters when printing a string?",print('foo\nbar'.encode('string_escape')),print('\n'.join(my_string))
+String Slicing Python,""""""""""""".join(s.rsplit(',', 1))",s[2:10]
+Middle point of each pair of an numpy.array,(x[1:] + x[:-1]) / 2,"np.vstack(np.meshgrid(a[:, (1)], a[(1), :])).reshape(2, -1).mean(0)"
+Middle point of each pair of an numpy.array,x[:-1] + (x[1:] - x[:-1]) / 2,"np.vstack(np.meshgrid(a[:, (1)], a[(1), :])).reshape(2, -1).mean(0)"
+Reading unicode elements into numpy array,"arr = numpy.fromiter(codecs.open('new.txt', encoding='utf-8'), dtype='<U2')","numpy.fromstring('\xd0\xbc\xd1\x80\xd0\xb0\xd1\x80\xd0\xba\xd0\xb0', dtype='<U3')"
+How to sort this list in Python?,"l = sorted(l, key=itemgetter('time'), reverse=True)","sorted(list(range(10)), key=lambda x: 3 * x)"
+How to sort this list in Python?,"l = sorted(l, key=lambda a: a['time'], reverse=True)","sorted(list(range(10)), key=lambda x: 3 * x)"
+pandas DataFrame filter regex,df.loc[df[0].str.contains('(Hel|Just)')],"df['str'] = df['str'].str.replace('(?<=^)\\w+(?=\\W)', '')"
+How do I find the string between two special characters?,"re.search('\\[(.*)\\]', your_string).group(1)","re.findall('\\$([\\d.]+)', s)"
+How to create a list of date string in 'yyyymmdd' format with Python Pandas?,"[d.strftime('%Y%m%d') for d in pandas.date_range('20130226', '20130302')]","pd.to_datetime(pd.date_range(start='20100101', end='20101231', freq='D'))"
+How to count the number of times something occurs inside a certain string?,"""""""The big brown fox is brown"""""".count('brown')","re.findall('(?=(a+))', 'aaaaabbb')"
+Sending post data from angularjs to django as JSON and not as raw content,json.loads(request.body),"data = {'key1': 'value1', 'key2': 'value2'}"
+Download file from web in Python 3,"urllib.request.urlretrieve(url, file_name)","urllib.request.urlretrieve('http://randomsite.com/file.gz', 'file.gz')"
+Split string into a list,text.split(),s.split()
+Split string into a list,"text.split(',')",s.split()
+Split string into a list,line.split(),s.split()
+Replacing characters in a regex,"[re.sub('(?<!\\d)\\.(?!\\d)', ' ', i) for i in s]","re.sub('([a-z])\\1', '\\1', text)"
+Sort A list of Strings Based on certain field,"sorted(list_of_strings, key=lambda s: s.split(',')[1])","sorted(A, key=lambda x: int(x.split('_')[1]))"
+how to call multiple bash functions using | in python,"subprocess.check_call('vasp | tee tee_output', shell=True)","subprocess.call(['./script.sh', arg1, arg2])"
+How to eliminate all strings from a list,"[element for element in lst if isinstance(element, int)]","list(filter(None, ['hello', 'hi', 'bye']))"
+How to eliminate all strings from a list,"[element for element in lst if not isinstance(element, str)]","list(filter(None, ['hello', 'hi', 'bye']))"
+How do I sort a list of dictionaries by values of the dictionary in Python?,"newlist = sorted(list_to_be_sorted, key=lambda k: k['name'])","sorted(l, key=lambda x: x['weight'])"
+How do I sort a list of dictionaries by values of the dictionary in Python?,"newlist = sorted(l, key=itemgetter('name'), reverse=True)","sorted(l, key=lambda x: x['weight'])"
+How do I sort a list of dictionaries by values of the dictionary in Python?,list_of_dicts.sort(key=operator.itemgetter('name')),"sorted(l, key=lambda x: x['weight'])"
+How do I sort a list of dictionaries by values of the dictionary in Python?,list_of_dicts.sort(key=operator.itemgetter('age')),"sorted(l, key=lambda x: x['weight'])"
+How to sort a Dataframe by the ocurrences in a column in Python (pandas),"df.groupby('prots').sum().sort('scores', ascending=False)","df.sort('count', ascending=False)"
+How can I access elements inside a list within a dictionary python?,""""""","""""".join(trans['category'])","{k: v['a'] for k, v in d.items()}"
+Variants of string concatenation?,""""""""""""".join(['A', 'B', 'C', 'D'])",""""""""""""".join(['a', 'b', 'c'])"
+How do I get JSON data from RESTful service using Python?,json.load(urllib.request.urlopen('url')),response.json()
+Removing an item from list matching a substring - Python,[x for x in sents if not x.startswith('@$\t') and not x.startswith('#')],a[:] = [x for x in a if 'foo' not in x['name']]
+Django filter by hour,Entry.objects.filter(pub_date__contains='08:00'),MyModel.objects.filter(time__hour=12)
+sort a list of dicts by x then by y,"list.sort(key=lambda item: (item['points'], item['time']))","sorted(l, key=lambda d: (d['x'], d['y']))"
+How to convert a Python datetime object to seconds,"(t - datetime.datetime(1970, 1, 1)).total_seconds()",dt.total_seconds()
+How to replace only part of the match with python re.sub,"re.sub('(\\_a)?\\.([^\\.]*)$', '_suff.\\2', 'long.file.name.jpg')","re.sub('(?<=a)(?=[^aeiou])(?=[^aeiou])', 'b', text)"
+How can I reload objects in my namespace in ipython,"import imp
+imp.reload(module)",reload(sys)
+How to get a 16bit Unsigned integer in python,"struct.unpack('H', struct.pack('h', number))","struct.pack('<H', 0xdeadbeef)"
+How can I use sum() function for a list in Python?,numlist = [float(x) for x in numlist],"sum([1, 2, 3])"
+Removing index column in pandas,"df.to_csv(filename, index=False)","df = df.drop('index', 1)"
+How to convert a string data to a JSON object in python?,json_data = json.loads(unescaped),json.loads(s)
+Is there a Python Library that contains a list of all the ascii characters?,[chr(i) for i in range(127)],print(list('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'))
+Python how to write to a binary file?,"newFile.write(struct.pack('5B', *newFileBytes))",f.write(b'\x01\x02\x03')
+Python Regex - checking for a capital letter with a lowercase after,"re.sub('^[A-Z0-9]*(?![a-z])', '', string)","re.match('[A-Z][a-z]+', 'HELLO')"
+Last Key in Python Dictionary,list(dict.keys())[-1],list(d.keys())[-1]
+write line to file,"print('hi there', file=f)",f.write('some text\n')
+write line to file,"f = open('myfile', 'w')
+f.write('hi there\n')
+f.close()",f.write('some text\n')
+write line to file,"with open('somefile.txt', 'a') as the_file:
+    the_file.write('Hello\n')",f.write('some text\n')
+Python - Unicode to ASCII conversion,s.encode('iso-8859-15'),print('\u0420\u043e\u0441\u0441\u0438'.encode('utf-8'))
+How to get max value in django ORM,AuthorizedEmail.objects.filter(group=group).order_by('-added')[0],"max(MyModel._meta.pk.name, unique=True)"
+Python regex findall numbers and dots,"re.findall('Test([0-9.]*[0-9]+)', text)","re.findall('\\d+\\s|\\S+', '123 456 789')"
+Python regex findall numbers and dots,"re.findall('Test([\\d.]*\\d+)', text)","re.findall('\\d+\\s|\\S+', '123 456 789')"
+Is there a way to run powershell code in python,"os.system('powershell.exe', 'script.ps1')","subprocess.call(['powershell', '-Command', 'echo $true'])"
+Sorting a dictionary of tuples in Python,b.sort(key=lambda x: x[1][2]),"sorted(list(d.items()), key=lambda x: x[1])"
+How do I get all the keys that are stored in the Cassandra column family with pycassa?,list(cf.get_range().get_keys()),"print([k for k, v in list(c.column_family('mykeyspace').items()) if v])"
+how to create a file name with the current date & time in python?,datetime.datetime.now(),datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '.jpg'
+How to get the index of an integer from a list if the list contains a boolean?,"next(i for i, x in enumerate(lst) if not isinstance(x, bool) and x == 1)","[i for i, x in enumerate(['a', 'b', 'c']) if x == True]"
+Subtract a value from every number in a list in Python?,a[:] = [(x - 13) for x in a],"[(x - 1) for x in [1, 2, 3]]"
+Best way to choose a random file from a directory,random.choice(os.listdir('C:\\')),os.path.basename(random.choice(os.listdir(directory))))
+How to get the highest element in absolute value in a numpy matrix?,"max(x.min(), x.max(), key=abs)",np.amax(np.abs(a))
+Using Regular Expressions to extract specific urls in python,"re.findall('""(http.*?)""', s, re.MULTILINE | re.DOTALL)","re.findall('http://\\S+', url)"
+Using Regular Expressions to extract specific urls in python,"re.findall('http://[^t][^s""]+\\.html', document)","re.findall('http://\\S+', url)"
+Is there a function in Python to split a string without ignoring the spaces?,"mystring.replace(' ', '! !').split('!')","re.split('\\s+|_\\s+', 'words, words, words.')"
+Open file in Python,"open(path, 'r')","f = open('filename.txt', 'r')"
+Sum of multiple list of lists index wise,[[sum(item) for item in zip(*items)] for items in zip(*data)],"sum([(x[i][j] for x, j in zip(Ls, range(len(x)))) for i in range(3)])"
+"numpy: syntax/idiom to cast (n,) array to a (n, 1) array?","a[:, (np.newaxis)]","a = np.reshape(a, (-1, 1))"
