@@ -1,0 +1,2 @@
+Model,Stage,Exact match (%),Valid Python (%),Test questions
+Qwen2.5-0.5B-Instruct,Before fine-tuning,0.0,93.2,500
